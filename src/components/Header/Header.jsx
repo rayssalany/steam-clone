@@ -15,7 +15,7 @@ export function Header() {
                         href="#"
                         className={
                             index === 0
-                                ? 'flex items-center justify-center gap-[7px] py-[13px] px-[29px] rounded-[3px] bg-[#4B619B] text-white text-sm'
+                                ? 'flex items-center justify-center gap-1.75 py-3.25 px-7.25 rounded-[3px] bg-[#4B619B] text-white text-sm'
                                 : 'flex items-center px-3 py-1 text-sm text-slate-300 hover:text-white'
                         }
                     >
