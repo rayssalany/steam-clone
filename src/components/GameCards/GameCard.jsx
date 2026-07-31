@@ -1,10 +1,11 @@
+import { Link } from 'react-router-dom'
+
 export function GameCard({ game }) {
     const formattedPrice = (game.final_price / 100).toLocaleString('pt-BR', {
         style: 'currency',
         currency: 'BRL',
     })
 
-    // Preço original, só formatado se existir
     const formattedOriginalPrice = game.original_price
         ? (game.original_price / 100).toLocaleString('pt-BR', {
             style: 'currency',
@@ -27,7 +28,7 @@ export function GameCard({ game }) {
 
                 <div className="flex flex-col md:flex-row items-start justify-between gap-3">
                     <div>
-                        <h3 className="text-[#F3F3F3] text-lg md:text-[22px] font-bold" style={{ fontFamily: 'Inter' }}>
+                        <h3 className="text-[#F3F3F3] text-lg md:text-[22px] font-bold" style={{ fontFamily: 'Motiva Sans' }}>
                             {game.name}
                         </h3>
 
@@ -52,11 +53,13 @@ export function GameCard({ game }) {
 
                 <div className="flex flex-wrap items-center justify-end gap-3 md:gap-4">
                     {game.discount_percent > 0 && (
-                        <span className="w-[74.838px] h-[39px] rounded-[3.162px] bg-[#A1CD44] flex items-center justify-center text-[#0E141B] text-[18.973px] font-bold" style={{ fontFamily: 'Inter' }}>
+                        <span
+                            className="w-[74.838px] h-[39px] rounded-[3.162px] bg-[#A1CD44] flex items-center justify-center text-[#0E141B] text-[18.973px] font-bold"
+                            style={{ fontFamily: 'Inter' }}
+                        >
                             -{game.discount_percent}%
                         </span>
                     )}
-
 
                     <div className="flex flex-col items-end">
                         {game.discount_percent > 0 && formattedOriginalPrice && (
@@ -67,9 +70,12 @@ export function GameCard({ game }) {
                         <span className="text-[#F3F3F3] text-base md:text-lg">{formattedPrice}</span>
                     </div>
 
-                    <button className="inline-flex items-center justify-center gap-[10px] h-10 md:h-11 px-4 md:px-5 rounded bg-[#1E2329] text-white text-xs md:text-sm">
-                        Visit Store Page
-                    </button>
+                    <Link
+                        to={`/game/${game.id}`}
+                        className="inline-flex items-center justify-center gap-[10px] h-10 md:h-11 px-4 md:px-5 rounded bg-[#1E2329] text-white text-xs md:text-sm"
+                    >
+                        Visitar página da loja
+                    </Link>
                 </div>
             </div>
         </div>
