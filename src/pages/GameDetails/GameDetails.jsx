@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { User, Users, Star, Gamepad2, CreditCard, Cloud, Sparkles } from 'lucide-react'
 import { getGameDetails } from '../../lib/steamApi'
+import { useWishlist } from '../../hooks/useWishlist'
 
 const featureIcons = {
     2: User,        // Um jogador
@@ -27,6 +28,7 @@ export function GameDetails() {
     const { id } = useParams()
     const [activeTab, setActiveTab] = useState('windows')
     const [activeScreenshot, setActiveScreenshot] = useState(0)
+    const { isInWishlist, toggleWishlist } = useWishlist()
 
     const { data: game, isLoading, isError } = useQuery({
         queryKey: ['gameDetails', id],
@@ -73,8 +75,12 @@ export function GameDetails() {
                         <button className="inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] border border-[rgba(118,128,140,0.2)] bg-transparent text-slate-300 text-sm cursor-pointer">
                             Seguir
                         </button>
-                        <button className="inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] bg-[#1E2329] text-white text-sm cursor-pointer">
-                            Lista de desejos
+                        <button
+                            onClick={() => toggleWishlist(game)}
+                            className={`inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] text-white text-sm cursor-pointer ${isInWishlist(game.id) ? 'bg-[#66C0F4]' : 'bg-[#1E2329]'
+                                }`}
+                        >
+                            {isInWishlist(game.id) ? 'Na lista de desejos' : 'Lista de desejos'}
                         </button>
                         <button className="inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] bg-[#1E2329] text-white text-sm cursor-pointer">
                             Ver todas as DLCs
