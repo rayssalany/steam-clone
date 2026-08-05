@@ -16,19 +16,19 @@ export function GameCard({ game }) {
     const genres = game.genres || []
 
     return (
-        <div className="w-full lg:h-[325px] rounded-[5px] bg-[#0E141B] p-4 md:p-6 flex flex-col lg:flex-row gap-4 lg:gap-6">
+        <div className="w-full lg:h-81.25 rounded-[5px] bg-[#0E141B] p-4 md:p-6 flex flex-col lg:flex-row gap-4 lg:gap-6">
 
             <img
                 src={game.header_image}
                 alt={game.name}
-                className="w-full lg:w-[519.687px] h-[180px] md:h-[240px] lg:h-[290px] object-cover rounded"
+                className="w-full lg:w-[519.687px] h-45 md:h-60 lg:h-72.5 object-cover rounded"
             />
 
             <div className="flex flex-col justify-between flex-1 gap-4 lg:gap-0">
 
                 <div className="flex flex-col md:flex-row items-start justify-between gap-3">
                     <div>
-                        <h3 className="text-[#F3F3F3] text-lg md:text-[22px] font-bold" style={{ fontFamily: 'Motiva Sans' }}>
+                        <h3 className="text-[#F3F3F3] text-lg md:text-[22px] font-bold" style={{ fontFamily: 'Inter' }}>
                             {game.name}
                         </h3>
 
@@ -41,11 +41,11 @@ export function GameCard({ game }) {
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2 md:gap-[10px]">
-                        <button className="inline-flex h-10 md:h-11 py-2 px-3 md:py-[17px] md:px-5 justify-center items-center gap-[10px] rounded-[3px] border border-[#1E2329] text-white text-xs md:text-sm whitespace-nowrap">
+                    <div className="flex items-center gap-2 md:gap-2.5">
+                        <button className="inline-flex h-10 md:h-11 py-2 px-3 md:py-4.25 md:px-5 justify-center items-center gap-2.5 rounded-[3px] border border-[#1E2329] text-white text-xs md:text-sm whitespace-nowrap">
                             Ignorar
                         </button>
-                        <button className="inline-flex h-10 md:h-11 py-2 px-3 md:py-[17px] md:px-5 justify-center items-center gap-[10px] rounded-[3px] bg-[#1E2329] text-white text-xs md:text-sm whitespace-nowrap">
+                        <button className="inline-flex h-10 md:h-11 py-2 px-3 md:py-4.25 md:px-5 justify-center items-center gap-2.5 rounded-[3px] bg-[#1E2329] text-white text-xs md:text-sm whitespace-nowrap">
                             Lista de desejo
                         </button>
                     </div>
@@ -54,7 +54,7 @@ export function GameCard({ game }) {
                 <div className="flex flex-wrap items-center justify-end gap-3 md:gap-4">
                     {game.discount_percent > 0 && (
                         <span
-                            className="w-[74.838px] h-[39px] rounded-[3.162px] bg-[#A1CD44] flex items-center justify-center text-[#0E141B] text-[18.973px] font-bold"
+                            className="w-[74.838px] h-9.75 rounded-[3.162px] bg-[#A1CD44] flex items-center justify-center text-[#0E141B] text-[18.973px] font-bold"
                             style={{ fontFamily: 'Inter' }}
                         >
                             -{game.discount_percent}%
@@ -72,7 +72,7 @@ export function GameCard({ game }) {
 
                     <Link
                         to={`/game/${game.id}`}
-                        className="inline-flex items-center justify-center gap-[10px] h-10 md:h-11 px-4 md:px-5 rounded bg-[#1E2329] text-white text-xs md:text-sm"
+                        className="inline-flex items-center justify-center gap-2.5 h-10 md:h-11 px-4 md:px-5 rounded bg-[#1E2329] text-white text-xs md:text-sm"
                     >
                         Visitar página da loja
                     </Link>

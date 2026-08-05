@@ -4,6 +4,7 @@ import { useDebounce } from '../../hooks/useDebounce'
 import { useGamesWithDetails } from '../../hooks/useGamesWithDetails'
 import { getFeaturedGames, searchGames } from '../../lib/steamApi'
 import { GameCard } from '../../components/GameCards/GameCard'
+import { getGameDetails } from '../../lib/steamApi'
 
 
 export function Home() {

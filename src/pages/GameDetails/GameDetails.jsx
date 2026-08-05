@@ -16,6 +16,13 @@ const featureIcons = {
     23: Cloud,      // Steam Cloud
 }
 
+// Extrai só a parte do preço dentro de option_text
+// (ex: "Nome - <span class='discount_original_price'>R$ 199,99</span> R$ 139,99")
+function getPackagePriceHtml(sub) {
+    const parts = sub.option_text?.split(' - ')
+    return parts?.[1] || null
+}
+
 export function GameDetails() {
     const { id } = useParams()
     const [activeTab, setActiveTab] = useState('windows')
@@ -50,29 +57,8 @@ export function GameDetails() {
         setActiveScreenshot((current) => (current === screenshots.length - 1 ? 0 : current + 1))
     }
 
-    // Calcula o preço original de um pacote a partir do preço com desconto + percentual,
-    // já que a API não retorna o preço original desses itens diretamente
-    function getPackageOriginalPrice(sub) {
-        // Extrai o número de dentro do texto, ex: "-60%" → 60
-        const match = sub.percent_savings_text?.match(/\d+/)
-        const savingsPercent = match ? Number(match[0]) : 0
-
-        if (!savingsPercent || savingsPercent <= 0) {
-            return null
-        }
-
-        const originalInCents = sub.price_in_cents_with_discount / (1 - savingsPercent / 100)
-
-        if (!Number.isFinite(originalInCents)) {
-            return null
-        }
-
-        return (originalInCents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-    }
-
     return (
         <div className="flex-1 bg-gradient-to-b from-[rgba(14,20,27,1)] to-[rgba(32,43,59,1)] px-4 py-8 text-white">
-
 
             <div className="w-full lg:max-w-[1567px] mx-auto">
 
@@ -81,29 +67,30 @@ export function GameDetails() {
                     <h1 className="text-2xl font-bold">{game.name}</h1>
 
                     <div className="flex flex-wrap items-center gap-2">
-                        <button className="inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] border border-[rgba(118,128,140,0.2)] bg-transparent text-slate-300 text-sm">
+                        <button className="inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] border border-[rgba(118,128,140,0.2)] bg-transparent text-slate-300 text-sm cursor-pointer">
                             Ignorar
                         </button>
-                        <button className="inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] border border-[rgba(118,128,140,0.2)] bg-transparent text-slate-300 text-sm">
+                        <button className="inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] border border-[rgba(118,128,140,0.2)] bg-transparent text-slate-300 text-sm cursor-pointer">
                             Seguir
                         </button>
-                        <button className="inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] bg-[#1E2329] text-white text-sm">
+                        <button className="inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] bg-[#1E2329] text-white text-sm cursor-pointer">
                             Lista de desejos
                         </button>
-                        <button className="inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] bg-[#1E2329] text-white text-sm">
+                        <button className="inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] bg-[#1E2329] text-white text-sm cursor-pointer">
                             Ver todas as DLCs
                         </button>
-                        <button className="inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] bg-[#1E2329] text-white text-sm">
+                        <button className="inline-flex items-center justify-center h-[53px] py-[17px] px-5 gap-[10px] rounded-[3px] bg-[#1E2329] text-white text-sm cursor-pointer">
                             Central da Comunidade
                         </button>
                     </div>
                 </div>
 
                 {/* Frame 2: carrossel + sidebar */}
-                <div className="w-full p-[25px] rounded-[5px] bg-[#0E141B] flex flex-col lg:flex-row justify-between items-start gap-6 mb-6">
+                <div className="w-full p-[25px] rounded-[5px] bg-[#1E2329] flex flex-col lg:flex-row justify-between items-start gap-6 mb-6">
 
                     <div className="flex-1 min-w-0">
-                        <div className="mb-3 flex justify-center lg:justify-start lg:pl-10">
+
+                        <div className="mb-3 flex justify-center lg:justify-start lg:pl-4">
                             {screenshots.length > 0 && (
                                 <img
                                     src={screenshots[activeScreenshot].path_full}
@@ -146,7 +133,7 @@ export function GameDetails() {
                                     <button
                                         key={index}
                                         onClick={() => setActiveScreenshot(index)}
-                                        className={`w-2 h-2 rounded-full ${index === activeScreenshot ? 'bg-[#4B619B]' : 'bg-slate-600'
+                                        className={`w-2 h-2 rounded-full cursor-pointer ${index === activeScreenshot ? 'bg-[#4B619B]' : 'bg-slate-600'
                                             }`}
                                     />
                                 ))}
@@ -203,16 +190,16 @@ export function GameDetails() {
                 {/* Coluna esquerda (pacotes + sobre + requisitos) + coluna direita (recursos) */}
                 <div className="flex flex-col lg:flex-row items-start gap-6 mb-6">
 
-                    {/* Coluna esquerda */}
                     <div className="flex-1 flex flex-col gap-6 w-full">
 
                         {/* Edições/pacotes */}
                         <div>
-                            {game.package_groups?.map((group) =>
-                                group.subs?.map((sub) => {
-                                    const originalPrice = getPackageOriginalPrice(sub)
+                            {game.package_groups?.map((group) => {
+                                console.log(group.subs) // ADICIONA ESSA LINHA TEMPORARIAMENTE
 
-                                    return (
+                                return group.subs
+                                    ?.filter((sub) => !sub.option_text?.includes('License'))
+                                    .map((sub) => (
                                         <div key={sub.packageid} className="flex items-center justify-between bg-[#0E141B] rounded p-4 mb-3">
                                             <div>
                                                 <p className="font-semibold">{game.name}</p>
@@ -228,28 +215,18 @@ export function GameDetails() {
                                                     </span>
                                                 )}
 
-                                                <div className="flex flex-col items-end">
-                                                    {originalPrice && (
-                                                        <span className="text-slate-500 text-xs line-through">
-                                                            {originalPrice}
-                                                        </span>
-                                                    )}
-                                                    <span className="text-sm">
-                                                        {(sub.price_in_cents_with_discount / 100).toLocaleString('pt-BR', {
-                                                            style: 'currency',
-                                                            currency: 'BRL',
-                                                        })}
-                                                    </span>
-                                                </div>
+                                                <div
+                                                    className="flex flex-col items-end text-sm"
+                                                    dangerouslySetInnerHTML={{ __html: getPackagePriceHtml(sub) }}
+                                                />
 
-                                                <button className="bg-[#4B619B] text-white text-sm px-4 py-2 rounded">
+                                                <button className="bg-[#4B619B] text-white text-sm px-4 py-2 rounded cursor-pointer">
                                                     Adicionar ao carrinho
                                                 </button>
                                             </div>
                                         </div>
-                                    )
-                                })
-                            )}
+                                    ))
+                            })}
                         </div>
 
                         {/* Sobre o jogo + Requisitos de sistema */}
@@ -267,13 +244,13 @@ export function GameDetails() {
 
                                     <div className="flex gap-2 mb-4">
                                         {game.platforms?.windows && (
-                                            <button onClick={() => setActiveTab('windows')} className={activeTab === 'windows' ? 'px-4 py-2 rounded bg-[#4B619B] text-white text-sm' : 'px-4 py-2 rounded bg-slate-800 text-slate-300 text-sm'}>Windows</button>
+                                            <button onClick={() => setActiveTab('windows')} className={`cursor-pointer ${activeTab === 'windows' ? 'px-4 py-2 rounded bg-[#4B619B] text-white text-sm' : 'px-4 py-2 rounded bg-slate-800 text-slate-300 text-sm'}`}>Windows</button>
                                         )}
                                         {game.platforms?.mac && (
-                                            <button onClick={() => setActiveTab('mac')} className={activeTab === 'mac' ? 'px-4 py-2 rounded bg-[#4B619B] text-white text-sm' : 'px-4 py-2 rounded bg-slate-800 text-slate-300 text-sm'}>macOS</button>
+                                            <button onClick={() => setActiveTab('mac')} className={`cursor-pointer ${activeTab === 'mac' ? 'px-4 py-2 rounded bg-[#4B619B] text-white text-sm' : 'px-4 py-2 rounded bg-slate-800 text-slate-300 text-sm'}`}>macOS</button>
                                         )}
                                         {game.platforms?.linux && (
-                                            <button onClick={() => setActiveTab('linux')} className={activeTab === 'linux' ? 'px-4 py-2 rounded bg-[#4B619B] text-white text-sm' : 'px-4 py-2 rounded bg-slate-800 text-slate-300 text-sm'}>Linux</button>
+                                            <button onClick={() => setActiveTab('linux')} className={`cursor-pointer ${activeTab === 'linux' ? 'px-4 py-2 rounded bg-[#4B619B] text-white text-sm' : 'px-4 py-2 rounded bg-slate-800 text-slate-300 text-sm'}`}>Linux</button>
                                         )}
                                     </div>
 
