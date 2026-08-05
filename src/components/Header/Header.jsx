@@ -1,12 +1,44 @@
+import { useForm } from 'react-hook-form'
+import { useSearchParams } from 'react-router-dom'
 import Search from '../../assets/Search.svg'
 import Settings from '../../assets/Settings.svg'
+import { useWishlist } from '../../hooks/useWishlist'
 
 export function Header() {
-    const navItems = ['Home', 'Browse', 'Discover', 'Points Shop', 'Curators', 'Gift Cards', 'News']
+    const navItems = ['Início', 'Navegar', 'Descobrir', 'Loja de pontos', 'Curadores', 'Cartões-Presente', 'Notícias']
+
+    //fazendo uso do hook useSearchParams para capturar e atualizar o valor dos parâmetros
+    //searchParams - captura o valor
+    //setSearchParams - atualiza o valor
+    const [searchParams, setSearchParams] = useSearchParams()
+    const { wishlist } = useWishlist()
+    const { register } = useForm({
+        //adiciona um valor inicial ao campo se o parâmetro existir na rota quando a tela for carregada 
+        //pela primeira vez
+        defaultValues: { search: searchParams.get('q') || '' },
+    })
+
+    //função que captura o valor do campo search
+    function handleSearchChange(event) {
+        //capturando apenas o valor do campo
+        const value = event.target.value
+        //fazendo uso do hook useSearchParams para add um novo parâmetro na rota
+        //usando setSearchParam
+        setSearchParams((prev) => {
+            //se o valor existir adiciona um novo parâmetro na rota com o valor digitado
+            if (value) {
+                prev.set('q', value)
+                // se não existir ele deleta o parâmetro que foi adicionado 
+            } else {
+                prev.delete('q')
+            }
+            //por fim retorna o valor atualizado de prev
+            return prev
+        })
+    }
 
     return (
         <header className="flex items-center justify-between bg-[#212B45] px-6 py-3">
-
 
             <nav className="flex items-center gap-2">
                 {navItems.map((item, index) => (
@@ -24,15 +56,35 @@ export function Header() {
                 ))}
             </nav>
 
-            <div className="flex items-center gap-4">
-                <input
-                    type="text"
-                    placeholder="Search..."
-                    className="bg-slate-800 text-slate-300 text-sm px-3 py-1 rounded w-48 outline-none"
-                />
-                <a href="#" className="text-sm px-3 py-1 text-slate-300 hover:text-white">Wishlist</a>
-                <a href="#" className="text-sm px-3 py-1 text-slate-300 hover:text-white">Cart</a>
+            <div className="flex items-center gap-2">
+
+                <div className="relative w-[507px] h-11">
+                    <input
+                        type="text"
+                        placeholder="Buscar..."
+                        {...register('search', { onChange: handleSearchChange })}
+                        className="w-full h-full bg-slate-800 text-slate-300 text-sm pl-3 pr-10 rounded outline-none"
+                    />
+
+                    <img
+                        src={Search}
+                        alt="Buscar"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4"
+                    />
+                </div>
+
+                <a href="#" className="text-sm px-3 py-1 text-slate-300 hover:text-white flex items-center gap-1">
+                    Lista de desejo
+                    {wishlist.length > 0 && (
+                        <span className="bg-[#4B619B] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                            {wishlist.length}
+                        </span>
+                    )}
+                </a>
+                <a href="#" className="text-sm px-3 py-1 text-slate-300 hover:text-white">Carrinho</a>
+
+                <img src={Settings} alt="Configurações" className="w-5 h-5" />
             </div>
-        </header >
+        </header>
     )
 }

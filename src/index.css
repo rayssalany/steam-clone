@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+.discount_original_price {
+    color: #64748b;
+    font-size: 0.75rem;
+    text-decoration: line-through;
+    display: block;
+}
