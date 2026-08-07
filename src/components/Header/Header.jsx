@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router-dom'
 import Search from '../../assets/Search.svg'
 import Settings from '../../assets/Settings.svg'
 import { useWishlist } from '../../hooks/useWishlist'
+import { Link } from 'react-router-dom'
+import { useCart } from '../../hooks/useCart'
 
 export function Header() {
     const navItems = ['Início', 'Navegar', 'Descobrir', 'Loja de pontos', 'Curadores', 'Cartões-Presente', 'Notícias']
@@ -12,6 +14,7 @@ export function Header() {
     //setSearchParams - atualiza o valor
     const [searchParams, setSearchParams] = useSearchParams()
     const { wishlist } = useWishlist()
+    const { cart } = useCart()
     const { register } = useForm({
         //adiciona um valor inicial ao campo se o parâmetro existir na rota quando a tela for carregada 
         //pela primeira vez
@@ -81,7 +84,14 @@ export function Header() {
                         </span>
                     )}
                 </a>
-                <a href="#" className="text-sm px-3 py-1 text-slate-300 hover:text-white">Carrinho</a>
+                <Link to="/cart" className="text-sm px-3 py-1 text-slate-300 hover:text-white flex items-center gap-1">
+                    Carrinho
+                    {cart.length > 0 && (
+                        <span className="bg-[#4B619B] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                            {cart.length}
+                        </span>
+                    )}
+                </Link>
 
                 <img src={Settings} alt="Configurações" className="w-5 h-5" />
             </div>

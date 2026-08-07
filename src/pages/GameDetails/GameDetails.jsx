@@ -4,6 +4,9 @@ import { useQuery } from '@tanstack/react-query'
 import { User, Users, Star, Gamepad2, CreditCard, Cloud, Sparkles } from 'lucide-react'
 import { getGameDetails } from '../../lib/steamApi'
 import { useWishlist } from '../../hooks/useWishlist'
+import { useCart } from '../../hooks/useCart'
+
+
 
 const featureIcons = {
     2: User,        // Um jogador
@@ -29,6 +32,7 @@ export function GameDetails() {
     const [activeTab, setActiveTab] = useState('windows')
     const [activeScreenshot, setActiveScreenshot] = useState(0)
     const { isInWishlist, toggleWishlist } = useWishlist()
+    const { addToCart } = useCart()
 
     const { data: game, isLoading, isError } = useQuery({
         queryKey: ['gameDetails', id],
@@ -226,7 +230,15 @@ export function GameDetails() {
                                                     dangerouslySetInnerHTML={{ __html: getPackagePriceHtml(sub) }}
                                                 />
 
-                                                <button className="bg-[#4B619B] text-white text-sm px-4 py-2 rounded cursor-pointer">
+                                                <button
+                                                    onClick={() => addToCart({
+                                                        id: game.steam_appid || game.id,
+                                                        name: game.name,
+                                                        header_image: game.header_image,
+                                                        final_price: sub.price_in_cents_with_discount,
+                                                    })}
+                                                    className="bg-[#4B619B] text-white text-sm px-4 py-2 rounded cursor-pointer"
+                                                >
                                                     Adicionar ao carrinho
                                                 </button>
                                             </div>
