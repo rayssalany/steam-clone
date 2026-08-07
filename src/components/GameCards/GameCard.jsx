@@ -32,7 +32,7 @@ export function GameCard({ game }) {
 
                 <div className="flex flex-col md:flex-row items-start justify-between gap-3">
                     <div>
-                        <h3 className="text-[#F3F3F3] text-lg md:text-[22px] font-bold" style={{ fontFamily: 'Motiva Sans' }}>
+                        <h3 className="text-[#F3F3F3] text-lg md:text-[22px] font-bold" style={{ fontFamily: 'Inter' }}>
                             {game.name}
                         </h3>
 
